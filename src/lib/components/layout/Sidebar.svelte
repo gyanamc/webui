@@ -25,6 +25,7 @@
 		isApp,
 		models,
 		selectedFolder,
+		chatListRefresh,
 		WEBUI_NAME
 	} from '$lib/stores';
 	import { onMount, getContext, tick, onDestroy } from 'svelte';
@@ -63,6 +64,8 @@
 	import Note from '../icons/Note.svelte';
 	import { slide } from 'svelte/transition';
 	import HotkeyHint from '../common/HotkeyHint.svelte';
+
+	let lastRefreshTimestamp = 0;
 
 	const BREAKPOINT = 768;
 
@@ -206,6 +209,10 @@
 		// Enable pagination
 		scrollPaginationEnabled.set(true);
 	};
+
+	$: if ($chatListRefresh) {
+		initChatList();
+	}
 
 	const loadMoreChats = async () => {
 		chatListLoading = true;
