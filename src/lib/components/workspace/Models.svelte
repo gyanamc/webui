@@ -513,6 +513,9 @@
 																	copyLinkHandler={() => {
 																		copyLinkHandler(model);
 																	}}
+																	editHandler={() => {
+																		goto(`/workspace/models/edit?id=${encodeURIComponent(model.id)}`);
+																	}}
 																	deleteHandler={() => {
 																		selectedModel = model;
 																		showModelDeleteConfirm = true;
